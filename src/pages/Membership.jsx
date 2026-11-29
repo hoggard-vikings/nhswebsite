@@ -50,7 +50,7 @@ const Membership = () => {
             </p>
           </div>
           <div>
-            <span aria-disabled="true" className="btn" style={{ padding: '16px 32px', textAlign: 'center', background: 'rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.45)', cursor: 'not-allowed', pointerEvents: 'none' }}>
+            <span aria-disabled="true" className="btn" style={{ padding: '16px 32px', textAlign: 'center', background: 'rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.6)', cursor: 'not-allowed', pointerEvents: 'none' }}>
               Application Form — Closed
             </span>
           </div>

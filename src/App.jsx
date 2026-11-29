@@ -43,7 +43,7 @@ const App = () => {
     <>
       <Nav active={page} onNavigate={handleNavigate} />
       {!bannerDismissed && (
-        <div style={{ background: 'var(--gold)', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, flexWrap: 'wrap', position: 'relative' }}>
+        <aside aria-label="Announcement" style={{ background: 'var(--gold)', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, flexWrap: 'wrap', position: 'relative' }}>
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: 'white', letterSpacing: '0.02em' }}>
             Want to know how many service hours you have? You no longer need to email — just fill out the form.
           </span>
@@ -56,11 +56,11 @@ const App = () => {
             Check My Hours →
           </a>
           <button onClick={() => setBannerDismissed(true)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.8)', fontSize: 18, lineHeight: 1, padding: '0 4px', position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)' }}
-            aria-label="Dismiss">
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'white', fontSize: 18, lineHeight: 1, padding: '0 4px', position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)' }}
+            aria-label="Dismiss announcement">
             ×
           </button>
-        </div>
+        </aside>
       )}
       <div key={page}>
         {page === 'Home' && <Home onNavigate={handleNavigate} sections={sections} />}
