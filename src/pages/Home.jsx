@@ -48,7 +48,7 @@ const Home = ({ onNavigate, sections }) => (
         </div>
 
         {/* Hero photo — hidden on mobile via inline responsive handling */}
-        <div style={{ position: 'relative', height: 480 }}>
+        <div data-leaves="hero-photo" style={{ position: 'relative', height: 480 }}>
           <img src="https://res.cloudinary.com/dbc9mudek/image/upload/v1778534833/IMG_1237_mxz3sg.jpg"
             alt="Induction ceremony"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />

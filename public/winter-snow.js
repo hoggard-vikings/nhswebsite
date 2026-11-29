@@ -1,6 +1,6 @@
 // Seasonal winter snow. Plain JS, no dependencies, independent of the React app.
 // To turn off: set WINTER_SNOW_ENABLED to false, or delete the winter-snow.js <script> tag in index.html.
-// Snow anchors to the same inert markers as fall-leaves.js: data-leaves="logo" | "sponsored-box".
+// Snow anchors to inert markers: data-leaves="logo" (finds the header) | "sponsored-box" | "hero-photo".
 (function () {
   'use strict';
 
@@ -16,7 +16,6 @@
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var smallMQ = window.matchMedia('(max-width: 600px)');
   var motionOK = !reduceMQ.matches;
-  var wasSmall = smallMQ.matches;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
   function randInt(a, b) { return Math.floor(rand(a, b + 1)); }
@@ -42,8 +41,8 @@
     d.style.cssText = css;
     return d;
   }
-  // The header drift lives inside the sticky header so it always moves with it (no drift on mobile scroll).
-  // The box drift lives in document coordinates so it scrolls natively with the box (and slides under the header).
+  // The header snow lives inside the sticky header so it always moves with it (no drift on mobile scroll).
+  // Box and hero snow live in document coordinates so they scroll natively with the page (and slide under the header).
   // Falling flakes live in viewport coordinates above everything.
   var fixedLayer = makeLayer('position:fixed;inset:0;overflow:hidden;z-index:60;');
   var docLayer = makeLayer('position:absolute;left:0;top:0;width:0;height:0;z-index:40;');
@@ -51,9 +50,16 @@
   document.body.appendChild(docLayer);
   document.body.appendChild(fixedLayer);
 
+  // Edges that scroll with the page and get a snow cap (overhang = px of snow past each side).
+  var DOC_SURFACES = [
+    { key: 'box', selector: '[data-leaves="sponsored-box"]', overhang: 3 },
+    { key: 'hero', selector: '[data-leaves="hero-photo"]', overhang: 2 },
+  ];
+
   var flakes = new Set();
-  var drifts = { header: null, box: null };
-  var logoEl = null, barEl = null, headerEl = null, boxEl = null;
+  var drifts = { header: null, box: null, hero: null };
+  var anchors = { box: null, hero: null };
+  var logoEl = null, barEl = null, headerEl = null;
   var raf = 0, lastT = 0, flurryTimer = 0, gradId = 0;
   var mx = 0, my = 0, mvx = 0, mvy = 0, lastMove = 0;
 
@@ -68,34 +74,40 @@
     return d + ' L' + last[0].toFixed(1) + ',' + last[1].toFixed(1) + ' Z';
   }
 
-  // A snow drift of width w sitting on an edge at y=0: tops[] is the height above the edge, and the
-  // underside drapes a little below the edge with rounded drips (plus a few icicles on the box).
+  // A snow cap of width w sitting on an edge at y=0: tops[] is the height above the edge, and the
+  // underside drapes a little below the edge with rounded drips and hanging icicles.
+  // 'header' is a thin, gently wavy band that runs edge to edge; 'box' and 'hero' are caps with two drifts.
   function driftGeometry(w, kind, seed) {
     var R = seeded(seed);
     function rr(a, b) { return a + R() * (b - a); }
-    // A few big mounds plus small lumps so the top looks pillowy rather than flat.
-    var mounds = kind === 'header'
-      ? [{ c: rr(0.46, 0.54), s: 0.2, h: rr(11, 15) }, { c: rr(0.22, 0.3), s: 0.1, h: rr(6, 9) },
-        { c: rr(0.36, 0.42), s: 0.07, h: rr(3, 5) }, { c: rr(0.62, 0.7), s: 0.09, h: rr(5, 8) }, { c: rr(0.78, 0.84), s: 0.07, h: rr(3, 5) }]
-      : [{ c: rr(0.16, 0.28), s: 0.1, h: rr(9, 13) }, { c: rr(0.68, 0.82), s: 0.08, h: rr(7, 11) }];
-    if (kind === 'box') {
-      for (var m = 0; m < 6; m++) mounds.push({ c: rr(0.04, 0.96), s: rr(0.025, 0.045), h: rr(1.5, 3.2) });
+    var full = kind === 'header';
+    var mounds = [], base, dripMax, icicleChance, icicleLen;
+    if (full) {
+      base = rr(3, 4.2);
+      dripMax = 2.6;
+      icicleChance = 0.5;
+      icicleLen = [5, 14];
+      var count = Math.max(2, Math.round(w / 200));
+      for (var m = 0; m < count; m++) mounds.push({ c: rr(0, 1), s: rr(50, 130) / w, h: rr(1.5, 4.5) });
     } else {
-      // Keep a narrow (phone) header drift low so it reads as a pile, not a peak.
-      var hs = Math.min(1, w / 160);
-      mounds.forEach(function (md) { md.h *= hs; });
+      base = rr(3.5, 5);
+      dripMax = 5;
+      icicleChance = 0.35;
+      icicleLen = [6, 12];
+      // Two drifts plus small lumps so the top looks pillowy rather than flat.
+      mounds = [{ c: rr(0.16, 0.28), s: 0.1, h: rr(9, 13) }, { c: rr(0.68, 0.82), s: 0.08, h: rr(7, 11) }];
+      for (var k = 0; k < 6; k++) mounds.push({ c: rr(0.04, 0.96), s: rr(0.025, 0.045), h: rr(1.5, 3.2) });
     }
-    var base = kind === 'header' ? 1.5 : rr(3.5, 5);
     var drips = [], icicles = [];
     for (var x = rr(4, 12); x < w - 6; x += rr(12, 26)) {
-      var drip = { x: x, d: rr(1.5, kind === 'box' ? 5 : 3.5), hw: rr(3, 5.5) };
+      var drip = { x: x, d: rr(1.5, dripMax), hw: rr(3, 5.5) };
       drips.push(drip);
-      if (kind === 'box' && R() < 0.3) icicles.push({ x: x, len: rr(6, 12), hw: rr(1.3, 1.8), top: 1.6 + drip.d - 0.6 });
+      if (R() < icicleChance) icicles.push({ x: x, len: rr(icicleLen[0], icicleLen[1]), hw: rr(1.3, 1.8), top: 1.6 + drip.d - 0.6 });
     }
     var n = Math.max(8, Math.round(w / 3)), tops = [], bottoms = [];
     for (var i = 0; i <= n; i++) {
       var u = i / n, px = u * w;
-      var taper = kind === 'header' ? Math.pow(Math.sin(Math.PI * u), 0.6) : Math.min(1, px / 7, (w - px) / 7);
+      var taper = full ? 1 : Math.min(1, px / 7, (w - px) / 7);
       var h = base;
       mounds.forEach(function (m) { h += m.h * Math.exp(-Math.pow((u - m.c) / m.s, 2)); });
       h += (R() - 0.5) * 1.1;
@@ -135,7 +147,7 @@
   function makeDrift(kind, w) {
     var el = document.createElementNS(NS, 'svg');
     el.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 1px 1.6px rgba(25,40,70,.3));';
-    var dr = { el: el, kind: kind, w: w, seed: Math.floor(Math.random() * 1e9), ax: 0, x: 0, edge: 0, H: 0, tops: [], cool: 0 };
+    var dr = { el: el, kind: kind, w: w, seed: Math.floor(Math.random() * 1e9), x: 0, edge: 0, H: 0, tops: [], cool: 0 };
     renderDrift(dr);
     return dr;
   }
@@ -154,57 +166,44 @@
     dr.el.style.transform = 'translate(' + dr.x.toFixed(1) + 'px,' + (dr.edge - dr.H).toFixed(1) + 'px)';
   }
 
-  function rects() {
-    return {
-      bar: barEl && barEl.getBoundingClientRect(),
-      logo: logoEl && logoEl.getBoundingClientRect(),
-      hdr: headerEl && headerEl.getBoundingClientRect(),
-      box: boxEl && boxEl.getBoundingClientRect(),
-    };
-  }
-
   function layout() {
-    var r = rects();
     var h = drifts.header;
-    if (h && r.hdr && r.bar && r.logo) {
-      h.x = r.logo.right + h.ax - r.hdr.left;
-      h.edge = r.bar.bottom - r.hdr.top;
+    if (h && headerEl && barEl) {
+      var hr = headerEl.getBoundingClientRect();
+      if (Math.abs(hr.width - h.w) > 0.5) { h.w = hr.width; renderDrift(h); }
+      h.x = 0;
+      h.edge = barEl.getBoundingClientRect().bottom - hr.top;
       placeDrift(h);
     }
-    var b = drifts.box;
-    if (b && r.box) {
-      var w = r.box.width + 6;
-      if (Math.abs(w - b.w) > 0.5) { b.w = w; renderDrift(b); }
-      b.x = r.box.left + window.scrollX - 3;
-      b.edge = r.box.top + window.scrollY;
-      placeDrift(b);
-    }
+    DOC_SURFACES.forEach(function (s) {
+      var dr = drifts[s.key], el = anchors[s.key];
+      if (!dr || !el) return;
+      var r = el.getBoundingClientRect();
+      dr.el.style.display = r.width ? '' : 'none';
+      if (!r.width) return;
+      var w = r.width + s.overhang * 2;
+      if (Math.abs(w - dr.w) > 0.5) { dr.w = w; renderDrift(dr); }
+      dr.x = r.left + window.scrollX - s.overhang;
+      dr.edge = r.top + window.scrollY;
+      placeDrift(dr);
+    });
   }
 
   function buildHeader() {
     removeDrift('header');
-    if (!logoEl || !barEl) return;
-    var bar = barEl.getBoundingClientRect(), logo = logoEl.getBoundingClientRect();
-    var small = smallMQ.matches;
-    var start = logo.right + (small ? 2 : 6);
-    var limit = bar.right - 12;
-    Array.prototype.forEach.call(barEl.children, function (c) {
-      if (c === logoEl) return;
-      var cr = c.getBoundingClientRect();
-      if (cr.width && cr.left > logo.right) limit = Math.min(limit, cr.left - 14);
-    });
-    var dr = makeDrift('header', Math.max(40, Math.min(small ? 96 : 180, limit - start)));
-    dr.ax = start - logo.right;
+    if (!headerEl || !barEl) return;
+    var dr = makeDrift('header', headerEl.getBoundingClientRect().width);
     drifts.header = dr;
     headerLayer.appendChild(dr.el);
     layout();
   }
 
-  function buildBox() {
-    removeDrift('box');
-    if (!boxEl) return;
-    var dr = makeDrift('box', boxEl.getBoundingClientRect().width + 6);
-    drifts.box = dr;
+  function buildDoc(s) {
+    removeDrift(s.key);
+    var el = anchors[s.key];
+    if (!el) return;
+    var dr = makeDrift(s.key, el.getBoundingClientRect().width + s.overhang * 2);
+    drifts[s.key] = dr;
     docLayer.appendChild(dr.el);
     layout();
   }
@@ -215,21 +214,24 @@
   function refreshAnchors() {
     var logo = document.querySelector('[data-leaves="logo"]');
     if (logo !== logoEl) {
-      if (logoEl) { ro.unobserve(logoEl); ro.unobserve(barEl); }
+      if (headerEl) ro.unobserve(headerEl);
       logoEl = logo;
       barEl = logo ? logo.parentElement : null;
       headerEl = logo ? logo.closest('header') : null;
-      if (logoEl) { ro.observe(logoEl); ro.observe(barEl); }
-      if (headerEl && headerLayer.parentNode !== headerEl) headerEl.appendChild(headerLayer);
+      if (headerEl) {
+        ro.observe(headerEl);
+        if (headerLayer.parentNode !== headerEl) headerEl.appendChild(headerLayer);
+      }
       buildHeader();
     }
-    var box = document.querySelector('[data-leaves="sponsored-box"]');
-    if (box !== boxEl) {
-      if (boxEl) ro.unobserve(boxEl);
-      boxEl = box;
-      if (boxEl) ro.observe(boxEl);
-      buildBox();
-    }
+    DOC_SURFACES.forEach(function (s) {
+      var el = document.querySelector(s.selector);
+      if (el === anchors[s.key]) return;
+      if (anchors[s.key]) ro.unobserve(anchors[s.key]);
+      anchors[s.key] = el;
+      if (el) ro.observe(el);
+      buildDoc(s);
+    });
   }
 
   // Six-armed crystal, drawn twice (soft dark outline under white) so it reads on light and dark backgrounds.
@@ -327,7 +329,7 @@
 
   // A fast mouse sweep across a drift kicks up a small puff of snow; the drift itself stays.
   function puffFrom(dr, now, speed) {
-    if (!dr || dr.cool > now) return;
+    if (!dr || dr.cool > now || dr.el.style.display === 'none') return;
     var ox, oy;
     if (dr.kind === 'header') {
       var hr = headerEl.getBoundingClientRect();
@@ -372,6 +374,7 @@
     if (speed > 220) {
       puffFrom(drifts.header, now, speed);
       puffFrom(drifts.box, now, speed);
+      puffFrom(drifts.hero, now, speed);
     }
     if (moved) wake();
   }
@@ -393,13 +396,7 @@
     if (motionOK && !document.hidden) gust();
   }, { passive: true });
 
-  window.addEventListener('resize', function () {
-    if (smallMQ.matches !== wasSmall) {
-      wasSmall = smallMQ.matches;
-      buildHeader();
-    }
-    layout();
-  }, { passive: true });
+  window.addEventListener('resize', layout, { passive: true });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
