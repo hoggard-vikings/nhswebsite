@@ -81,7 +81,7 @@ const Home = ({ onNavigate, sections }) => (
               { word: 'Character', num: 'IV.', body: 'Integrity, responsibility, and respect — held to the highest expectations on campus and beyond.' },
             ].map((p) => (
               <div key={p.word} style={{ background: 'var(--paper)', padding: '40px 28px' }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: 'var(--gold)', fontStyle: 'italic', marginBottom: 18 }}>{p.num}</div>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: 'var(--gold-text)', fontStyle: 'italic', marginBottom: 18 }}>{p.num}</div>
                 <h3 style={{ fontSize: 26, marginBottom: 14 }}>{p.word}</h3>
                 <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>{p.body}</p>
               </div>
@@ -95,7 +95,7 @@ const Home = ({ onNavigate, sections }) => (
     {sections.mission && (
       <section className="pad-xl" style={{ background: 'var(--parchment)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
         <div style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 56, color: 'var(--gold)', lineHeight: 0.6, marginBottom: 12 }}>"</div>
+          <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 56, color: 'var(--gold-text)', lineHeight: 0.6, marginBottom: 12 }}>"</div>
           <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 19, lineHeight: 1.4, color: 'var(--navy-ink)', fontStyle: 'italic', marginBottom: 28 }}>
             The purpose of this organization shall be to create enthusiasm for scholarship, to stimulate a desire to render service, to promote leadership, and to develop character in the students of secondary schools.
           </p>

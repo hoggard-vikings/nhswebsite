@@ -106,7 +106,7 @@ const Membership = () => {
                   <div key={s.label} className="grid-stages" style={{ padding: '32px 0', borderTop: i === 0 ? 'none' : '1px solid var(--rule)' }}>
                     <div>
                       <div className="eyebrow">{s.label}</div>
-                      <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 38, color: 'var(--gold)', lineHeight: 1, marginTop: 12 }}>
+                      <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 38, color: 'var(--gold-text)', lineHeight: 1, marginTop: 12 }}>
                         {String(i + 1).padStart(2, '0')}
                       </div>
                     </div>
@@ -131,7 +131,7 @@ const Membership = () => {
               border: '1px solid var(--rule)', borderLeft: '4px solid var(--gold)',
               padding: '24px 20px', display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap',
             }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 38, color: 'var(--gold)', lineHeight: 1, flexShrink: 0 }}>※</div>
+              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 38, color: 'var(--gold-text)', lineHeight: 1, flexShrink: 0 }}>※</div>
               <div style={{ flex: 1, minWidth: 200 }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 18, color: 'var(--navy-ink)', marginBottom: 4 }}>Required at Induction</div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.55 }}>
@@ -163,7 +163,7 @@ const Membership = () => {
                     <div key={r.title} style={{ borderTop: i === 0 ? '1px solid var(--rule)' : 'none', borderBottom: '1px solid var(--rule)' }}>
                       <button onClick={() => setOpenIdx(isOpen ? -1 : i)}
                         style={{ width: '100%', background: 'transparent', border: 'none', padding: '20px 0', display: 'flex', alignItems: 'center', gap: 20, cursor: 'pointer', textAlign: 'left' }}>
-                        <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 20, color: 'var(--gold)', width: 36, flexShrink: 0 }}>
+                        <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 20, color: 'var(--gold-text)', width: 36, flexShrink: 0 }}>
                           {['I.', 'II.', 'III.', 'IV.', 'V.', 'VI.'][i]}
                         </span>
                         <span style={{ flex: 1, fontFamily: "'Playfair Display', serif", fontSize: 20, color: 'var(--navy-ink)', lineHeight: 1.3 }}>{r.title}</span>

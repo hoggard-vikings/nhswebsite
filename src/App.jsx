@@ -44,19 +44,19 @@ const App = () => {
       <Nav active={page} onNavigate={handleNavigate} />
       {!bannerDismissed && (
         <aside aria-label="Announcement" style={{ background: 'var(--gold)', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, flexWrap: 'wrap', position: 'relative' }}>
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: 'white', letterSpacing: '0.02em' }}>
+          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: 'var(--navy-ink)', letterSpacing: '0.02em' }}>
             Want to know how many service hours you have? You no longer need to email — just fill out the form.
           </span>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPfwKGfzWDCmNzUuzzWyvb9x3Eoq23e0bu8XRRgc-zVa1cVw/viewform?usp=header"
             target="_blank" rel="noopener noreferrer"
             className="btn"
-            style={{ background: 'white', color: 'var(--gold)', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', padding: '8px 18px', flexShrink: 0, transition: 'all 0.2s ease' }}
+            style={{ background: 'white', color: 'var(--gold-text)', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', padding: '8px 18px', flexShrink: 0, transition: 'all 0.2s ease' }}
             onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(255,255,255,0.35)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
             Check My Hours →
           </a>
           <button onClick={() => setBannerDismissed(true)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'white', fontSize: 18, lineHeight: 1, padding: '0 4px', position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)' }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--navy-ink)', fontSize: 18, lineHeight: 1, padding: '0 4px', position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)' }}
             aria-label="Dismiss announcement">
             ×
           </button>

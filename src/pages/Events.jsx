@@ -11,7 +11,7 @@ const EventCard = ({ title, day, mo, detail, spots, url, dateNote }) => (
       <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 18, fontWeight: 700, color: 'var(--navy-ink)', marginBottom: 8 }}>{title}</div>
       <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, marginBottom: spots || url ? 14 : 0 }}>{detail}</div>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-        {spots && <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold)' }}>{spots} spots remaining</div>}
+        {spots && <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{spots} spots remaining</div>}
         {url && <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-navy" style={{ padding: '10px 18px', fontSize: 11 }}>Sign Up →</a>}
       </div>
     </div>
@@ -21,11 +21,11 @@ const EventCard = ({ title, day, mo, detail, spots, url, dateNote }) => (
 const RecurringCard = ({ title, dates, detail, spots, url }) => (
   <div style={{ padding: '22px 26px', background: 'var(--parchment)', border: '1px solid var(--rule)', borderLeft: '3px solid var(--gold)' }}>
     <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 17, fontWeight: 700, color: 'var(--navy-ink)', marginBottom: 4 }}>{title}</div>
-    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 10 }}>{dates}</div>
+    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold-text)', marginBottom: 10 }}>{dates}</div>
     <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>{detail}</div>
     {(spots || url) && (
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 12 }}>
-        {spots && <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold)' }}>{spots} spots</div>}
+        {spots && <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{spots} spots</div>}
         {url && <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-navy" style={{ padding: '10px 18px', fontSize: 11 }}>Sign Up →</a>}
       </div>
     )}

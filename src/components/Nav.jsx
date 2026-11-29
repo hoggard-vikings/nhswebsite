@@ -34,7 +34,7 @@ export const Nav = ({ active, onNavigate }) => {
           <NHSLogo size={38} color="var(--navy)" accent="var(--gold)" />
           <div>
             <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 17, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.01em' }}>Viking Chapter</div>
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 9, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginTop: 3 }}>National Honor Society</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 9, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold-text)', marginTop: 3 }}>National Honor Society</div>
           </div>
         </a>
 

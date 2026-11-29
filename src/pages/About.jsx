@@ -95,7 +95,7 @@ const About = () => (
               padding: '28px 0',
               borderTop: i === 0 ? 'none' : '1px solid var(--rule)',
             }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 28, color: 'var(--gold)' }}>{p.roman}</div>
+              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 28, color: 'var(--gold-text)' }}>{p.roman}</div>
               <h3 style={{ fontSize: 26 }}>{p.title}</h3>
               <p style={{ fontSize: 16, color: 'var(--muted)', lineHeight: 1.65 }}>{p.body}</p>
             </div>

@@ -36,7 +36,7 @@ const TabBlock = ({ title, body, items, steps, warning, cta }) => (
         <ol style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
           {steps.map((s, i) => (
             <li key={i} style={{ display: 'grid', gridTemplateColumns: '52px 1fr', gap: 16, padding: '18px 0', borderBottom: '1px solid var(--rule)', alignItems: 'baseline' }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 26, color: 'var(--gold)' }}>
+              <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: 26, color: 'var(--gold-text)' }}>
                 {String(i + 1).padStart(2, '0')}
               </div>
               <div style={{ fontSize: 16, color: 'var(--navy-ink)', lineHeight: 1.6 }}>{s}</div>

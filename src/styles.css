@@ -4,8 +4,9 @@
   --navy-deep: #0a1228;
   --navy-ink: #0e1a36;
   --light-blue: #5aa4df;
-  /* Deep enough for 4.5:1 contrast as text on the light backgrounds and behind white text (WCAG AA). */
-  --gold: #806b3c;
+  --gold: #a5915f;
+  /* Gold for text on the light backgrounds: deep enough for 4.5:1 contrast (WCAG AA). */
+  --gold-text: #806b3c;
   --gold-bright: #c4a875;
   --parchment: #faf7f0;
   --paper: #fdfbf6;
@@ -40,7 +41,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .eyebrow.on-dark { color: var(--gold-bright); }
@@ -62,11 +63,12 @@ h1, h2, h3, h4 {
   border-radius: 0;
 }
 
-.btn-gold { background: var(--gold); color: white; }
+/* Navy text on gold: white on this gold is only ~3:1, navy is ~5.6:1. */
+.btn-gold { background: var(--gold); color: var(--navy-ink); }
 .btn-gold:hover {
-  background: #6c5a32;
+  background: var(--gold-bright);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(128, 107, 60, 0.35);
+  box-shadow: 0 6px 18px rgba(165, 145, 95, 0.35);
 }
 
 .btn-navy { background: var(--navy); color: white; }
