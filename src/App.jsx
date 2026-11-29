@@ -7,6 +7,7 @@ import Volunteer from './pages/Volunteer';
 import Events from './pages/Events';
 import Meetings from './pages/Meetings';
 import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
 
 const App = () => {
   const [page, setPage] = useState('Home');
@@ -69,6 +70,7 @@ const App = () => {
         {page === 'Events' && <Events onNavigate={handleNavigate} />}
         {page === 'Meetings' && <Meetings />}
         {page === 'Contact' && <Contact />}
+        {page === 'Privacy' && <Privacy />}
       </div>
       <Footer onNavigate={handleNavigate} />
     </>

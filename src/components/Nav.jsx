@@ -188,7 +188,7 @@ export const Footer = ({ onNavigate }) => (
 
         <FooterCol title="Chapter" links={[
           { label: 'Home' }, { label: 'About' }, { label: 'Membership' },
-          { label: 'Volunteer' }, { label: 'Meetings' }, { label: 'Contact' },
+          { label: 'Volunteer' }, { label: 'Meetings' }, { label: 'Contact' }, { label: 'Privacy' },
         ]} onNavigate={onNavigate} />
 
         <FooterCol title="Resources" links={[
