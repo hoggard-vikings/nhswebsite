@@ -1,0 +1,12 @@
+// Clymer Web Design wordmark, traced as a vector so it takes the surrounding text color.
+const CWDLogo = ({ height = 10 }) => (
+  <svg viewBox="240 326 1058 374" height={height} width={height * (1058 / 374)} fill="currentColor" fillRule="evenodd"
+    role="img" aria-label="Clymer Web Design" style={{ display: 'block' }}>
+    <title>Clymer Web Design</title>
+    <path d="M535,328 L385,328 C300,328 242,380 242,445 L242,575 C242,645 300,698 385,698 L617,698 L594,598 L400,598 C365,598 345,580 345,550 L345,475 C345,445 362,428 392,428 L557,428 Z" />
+    <path d="M549,328 L615,328 C638,328 646,338 652,360 L680,488 L707,362 C713,340 720,333 740,333 L803,333 C820,333 825,342 830,360 L856,488 L884,360 C890,338 898,328 918,328 L1001,328 L918,698 L855,698 C825,698 810,688 803,660 L768,500 L736,660 C730,688 715,698 688,698 L632,698 Z" />
+    <path d="M1017,328 L1168,328 C1245,328 1295,378 1295,445 L1295,575 C1295,650 1245,698 1165,698 L934,698 Z M1080,428 C1071,428 1068,432 1068,440 L1068,588 C1068,595 1071,598 1080,598 L1140,598 C1172,598 1190,580 1190,552 L1190,468 C1190,443 1175,428 1150,428 Z" />
+  </svg>
+);
+
+export default CWDLogo;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import NHSLogo from './NHSLogo';
+import CWDLogo from './CWDLogo';
 
 export const Nav = ({ active, onNavigate }) => {
   const tabs = ['Home', 'About', 'Membership', 'Volunteer', 'Meetings', 'Contact'];
@@ -210,6 +211,12 @@ export const Footer = ({ onNavigate }) => (
       <div className="footer-bottom">
         <span>© 2026 Hoggard NHS · Viking Chapter · John T. Hoggard High School, Wilmington NC</span>
         <span>Scholarship · Service · Leadership · Character</span>
+      </div>
+      <div className="footer-credit">
+        <a href="https://clymerwebdesign.com" target="_blank" rel="noopener noreferrer">
+          <span>Website by</span>
+          <CWDLogo height={10} />
+        </a>
       </div>
     </div>
   </footer>
